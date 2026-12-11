@@ -9,7 +9,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family:  Segoe UI , Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
@@ -21,6 +21,106 @@
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
+        }
+
+        /* شاشة البداية (Splash Screen) */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(rgba(5, 8, 20, 0.45), rgba(5, 8, 20, 0.72)), url( splash-bg.jpg ) center center / cover no-repeat, #050814;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #splash-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-card {
+            margin-top: auto;
+            margin-bottom: auto;
+            background: rgba(10, 16, 36, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            border-radius: 22px;
+            padding: 26px 22px;
+            max-width: 360px;
+            width: 92%;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+        }
+
+        .splash-badge {
+            display: inline-block;
+            color: #00ffcc;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .splash-title {
+            color: #ffd700;
+            font-size: 1.55rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .splash-dev {
+            color: #e6ecff;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .splash-phone {
+            color: #00ffcc;
+            font-size: 1.05rem;
+            font-weight: bold;
+            direction: ltr;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .splash-loader {
+            width: 42px;
+            height: 42px;
+            border: 4px solid rgba(255, 255, 255, 0.18);
+            border-top-color: #ffd700;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .splash-enter-btn {
+            background: linear-gradient(135deg, #ffd700, #f59e0b);
+            color: #081024;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .splash-enter-btn:active {
+            transform: scale(0.96);
+        }
+
+        .splash-footer {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.85rem;
         }
 
         /* خلفية النجوم المتحركة */
@@ -188,6 +288,19 @@
 </head>
 <body>
 
+    <!-- شاشة البداية -->
+    <div id="splash-screen">
+        <div class="splash-card">
+            <div class="splash-badge">✨ نظام حسابي متكامل • يعمل بدون إنترنت ✨</div>
+            <h1 class="splash-title">آلة حاسبة المطور علي عوامي</h1>
+            <p class="splash-dev">تطوير: <strong>علي عوامي</strong></p>
+            <span class="splash-phone">+967778408430</span>
+            <div class="splash-loader"></div>
+            <button class="splash-enter-btn" onclick="closeSplash()">دخول الآلة الحاسبة</button>
+        </div>
+        <div class="splash-footer">جاري تجهيز الواجهة...</div>
+    </div>
+
     <!-- خلفية النجوم -->
     <canvas id="starfield"></canvas>
 
@@ -210,36 +323,36 @@
             <!-- الصف الأول: دوال متقدمة -->
             <button class="btn-clear" onclick="clearDisplay()">C</button>
             <button class="btn-clear" onclick="deleteLast()">⌫</button>
-            <button class="btn-special" onclick="appendValue('√(')">√ جذر</button>
-            <button class="btn-op" onclick="appendValue('/')">÷</button>
+            <button class="btn-special" onclick="appendValue( √( )">√ جذر</button>
+            <button class="btn-op" onclick="appendValue( / )">÷</button>
 
             <!-- الصف الثاني: الكسور والأسس -->
-            <button class="btn-special" onclick="appendValue(' ')" title="مسافة للعدد الكسري مثل 2 1/2">عدد كسري</button>
-            <button class="btn-special" onclick="appendValue('/')" title="خط الكسر">كسر (a/b)</button>
-            <button class="btn-special" onclick="appendValue('^')">xʸ أس</button>
-            <button class="btn-op" onclick="appendValue('*')">×</button>
+            <button class="btn-special" onclick="appendValue(   )" title="مسافة للعدد الكسري مثل 2 1/2">عدد كسري</button>
+            <button class="btn-special" onclick="appendValue( / )" title="خط الكسر">كسر (a/b)</button>
+            <button class="btn-special" onclick="appendValue( ^ )">xʸ أس</button>
+            <button class="btn-op" onclick="appendValue( * )">×</button>
 
             <!-- الصف الثالث: أرقام -->
-            <button onclick="appendValue('7')">7</button>
-            <button onclick="appendValue('8')">8</button>
-            <button onclick="appendValue('9')">9</button>
-            <button class="btn-op" onclick="appendValue('-')">-</button>
+            <button onclick="appendValue( 7 )">7</button>
+            <button onclick="appendValue( 8 )">8</button>
+            <button onclick="appendValue( 9 )">9</button>
+            <button class="btn-op" onclick="appendValue( - )">-</button>
 
             <!-- الصف الرابع: أرقام -->
-            <button onclick="appendValue('4')">4</button>
-            <button onclick="appendValue('5')">5</button>
-            <button onclick="appendValue('6')">6</button>
-            <button class="btn-op" onclick="appendValue('+')">+</button>
+            <button onclick="appendValue( 4 )">4</button>
+            <button onclick="appendValue( 5 )">5</button>
+            <button onclick="appendValue( 6 )">6</button>
+            <button class="btn-op" onclick="appendValue( + )">+</button>
 
             <!-- الصف الخامس: أرقام وأقواس -->
-            <button onclick="appendValue('1')">1</button>
-            <button onclick="appendValue('2')">2</button>
-            <button onclick="appendValue('3')">3</button>
+            <button onclick="appendValue( 1 )">1</button>
+            <button onclick="appendValue( 2 )">2</button>
+            <button onclick="appendValue( 3 )">3</button>
             <button class="btn-special" onclick="calculateLongDivision()">قسمة مطولة</button>
 
             <!-- الصف السادس -->
-            <button onclick="appendValue('0')">0</button>
-            <button onclick="appendValue('.')">.</button>
+            <button onclick="appendValue( 0 )">0</button>
+            <button onclick="appendValue( . )">.</button>
             <button class="btn-equal" onclick="calculateResult()">=</button>
         </div>
 
@@ -255,16 +368,28 @@
     </div>
 
     <script>
+        /* ================= التحكم بشاشة البداية ================= */
+        function closeSplash() {
+            const splash = document.getElementById( splash-screen );
+            if (splash) {
+                splash.classList.add( hide );
+            }
+        }
+
+        window.addEventListener( load , () => {
+            setTimeout(closeSplash, 2600);
+        });
+
         /* ================= كود النجوم المتحركة ================= */
-        const canvas = document.getElementById('starfield');
-        const ctx = canvas.getContext('2d');
+        const canvas = document.getElementById( starfield );
+        const ctx = canvas.getContext( 2d );
         let stars = [];
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         }
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener( resize , resizeCanvas);
         resizeCanvas();
 
         for (let i = 0; i < 150; i++) {
@@ -296,16 +421,16 @@
         animateStars();
 
         /* ================= منطق الآلة الحاسبة ================= */
-        let currentInput = '';
-        const display = document.getElementById('display');
-        const history = document.getElementById('history');
-        const fractionDisplay = document.getElementById('fractionDisplay');
-        const longDivisionBox = document.getElementById('longDivisionBox');
-        const longDivisionSteps = document.getElementById('longDivisionSteps');
+        let currentInput =   ;
+        const display = document.getElementById( display );
+        const history = document.getElementById( history );
+        const fractionDisplay = document.getElementById( fractionDisplay );
+        const longDivisionBox = document.getElementById( longDivisionBox );
+        const longDivisionSteps = document.getElementById( longDivisionSteps );
 
         function appendValue(val) {
-            longDivisionBox.style.display = 'none';
-            if (currentInput === '0' && val !== '.') {
+            longDivisionBox.style.display =  none ;
+            if (currentInput ===  0  && val !==  . ) {
                 currentInput = val;
             } else {
                 currentInput += val;
@@ -314,11 +439,11 @@
         }
 
         function clearDisplay() {
-            currentInput = '';
-            history.innerText = '';
-            fractionDisplay.innerText = '';
-            longDivisionBox.style.display = 'none';
-            display.innerText = '0';
+            currentInput =   ;
+            history.innerText =   ;
+            fractionDisplay.innerText =   ;
+            longDivisionBox.style.display =  none ;
+            display.innerText =  0 ;
         }
 
         function deleteLast() {
@@ -327,17 +452,15 @@
         }
 
         function updateDisplay() {
-            display.innerText = currentInput || '0';
+            display.innerText = currentInput ||  0 ;
         }
 
-        // تحويل الأعداد الكسرية مثل "2 1/2" إلى صيغة رياضية "(2 + 1/2)"
         function parseMixedNumbers(expr) {
-            return expr.replace(/(\d+)\s+(\d+)\/(\d+)/g, '($1 + $2/$3)');
+            return expr.replace(/(\d+)\s+(\d+)\/(\d+)/g,  ($1 + $2/$3) );
         }
 
-        // تحويل الرقم العشري إلى كسر وعدد كسري
         function decimalToFraction(decimal) {
-            if (Number.isInteger(decimal)) return '';
+            if (Number.isInteger(decimal)) return   ;
             const tolerance = 1.0E-6;
             let h1 = 1, h2 = 0, k1 = 0, k2 = 1;
             let b = Math.abs(decimal);
@@ -348,7 +471,7 @@
                 b = 1 / (b - a);
             } while (Math.abs(Math.abs(decimal) - h1 / k1) > Math.abs(decimal) * tolerance);
 
-            let sign = decimal < 0 ? '-' : '';
+            let sign = decimal < 0 ?  -  :   ;
             if (h1 > k1) {
                 let whole = Math.floor(h1 / k1);
                 let rem = h1 % k1;
@@ -362,36 +485,33 @@
             try {
                 history.innerText = currentInput;
                 let expr = parseMixedNumbers(currentInput);
-                
-                // استبدال الجذور والأسس
-                expr = expr.replace(/√\(([^)]+)\)/g, 'Math.sqrt($1)');
-                expr = expr.replace(/√(\d+(\.\d+)?)/g, 'Math.sqrt($1)');
-                expr = expr.replace(/\^/g, '**');
+
+                expr = expr.replace(/√\(([^)]+)\)/g,  Math.sqrt($1) );
+                expr = expr.replace(/√(\d+(\.\d+)?)/g,  Math.sqrt($1) );
+                expr = expr.replace(/\^/g,  ** );
 
                 let result = eval(expr);
-                
+
                 if (!isFinite(result)) {
-                    display.innerText = 'خطأ رياضي';
-                    fractionDisplay.innerText = '';
+                    display.innerText =  خطأ رياضي ;
+                    fractionDisplay.innerText =   ;
                 } else {
-                    // تقريب الأرقام الطويلة جداً
                     result = Math.round(result * 100000000) / 100000000;
                     display.innerText = result;
                     fractionDisplay.innerText = decimalToFraction(result);
                     currentInput = result.toString();
                 }
             } catch (e) {
-                display.innerText = 'صيغة غير صحيحة';
-                fractionDisplay.innerText = '';
+                display.innerText =  صيغة غير صحيحة ;
+                fractionDisplay.innerText =   ;
             }
         }
 
         /* ================= خوارزمية القسمة المطولة ================= */
         function calculateLongDivision() {
-            // التحقق من وجود عملية قسمة بين رقمين
-            const parts = currentInput.split('/');
+            const parts = currentInput.split( / );
             if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) {
-                alert('لإجراء القسمة المطولة، اكتب المقسوم ثم علامة القسمة (÷) ثم المقسوم عليه (مثال: 155/4) ثم اضغط على زر قسمة مطولة.');
+                alert( لإجراء القسمة المطولة، اكتب المقسوم ثم علامة القسمة (÷) ثم المقسوم عليه (مثال: 155/4) ثم اضغط على زر قسمة مطولة. );
                 return;
             }
 
@@ -399,7 +519,7 @@
             const divisor = parseInt(parts[1].trim());
 
             if (divisor === 0) {
-                alert('لا يمكن القسمة على صفر!');
+                alert( لا يمكن القسمة على صفر! );
                 return;
             }
 
@@ -414,7 +534,6 @@
                 <p><strong>التفصيل:</strong></p>
             `;
 
-            // محاكاة خطوات القسمة المطولة رقم برقم
             let divStr = dividend.toString();
             let currentVal = 0;
             let stepCount = 1;
@@ -433,8 +552,9 @@
             display.innerText = `${quotient} (الباقي ${remainder})`;
             fractionDisplay.innerText = `النتيجة العشرية: ${(dividend / divisor).toFixed(4)}`;
             longDivisionSteps.innerHTML = stepsHTML;
-            longDivisionBox.style.display = 'block';
+            longDivisionBox.style.display =  block ;
         }
     </script>
 </body>
 </html>
+
